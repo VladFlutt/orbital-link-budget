@@ -84,3 +84,9 @@ test('warnings detect bandwidth mismatch and impossible information rate',()=>{
 test('all supplied presets are finite, valid and JSON serializable',()=>{
   for(const preset of Object.values(presets)){const r=calculate(JSON.parse(JSON.stringify(preset)));assert.deepEqual(r.errors,[]);for(const value of Object.values(r))if(typeof value==='number')assert.ok(Number.isFinite(value));}
 });
+test('very deep modeled fades retain finite logarithmic C/N0 without overflow',()=>{
+  near(combineCn0([-7000,-7000]),-7000-db(2));
+  const state=fresh();Object.assign(state.segments[0],{frequencyGHz:1000,rainMode:'model',rainRate:500,rainLengthKm:100});
+  const result=calculate(state);assert.deepEqual(result.errors,[]);
+  assert.ok(Number.isFinite(result.cn0DbHz));assert.ok(Number.isFinite(result.marginDb));
+});

@@ -103,7 +103,9 @@ export function segmentBudget(s, rainOverride) {
   return { rainDb, rxGainDbi, eirpDbw, fsplDb, excessLossDb, antennaTempK, systemTempK, gtDbK, receivedDbw, receivedDbm: receivedDbw + 30, cn0DbHz, pfdDbwm2 };
 }
 export function combineCn0(values) {
-  return -db(values.reduce((sum, value) => sum + linear(-value), 0));
+  // Normalize to the weakest segment to avoid exponent overflow in deep fades.
+  const weakest = Math.min(...values);
+  return weakest - db(values.reduce((sum, value) => sum + linear(weakest - value), 0));
 }
 export function calculate(state) {
   const errors = validate(state);
