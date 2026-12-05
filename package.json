@@ -12,6 +12,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
+    "test:android": "node scripts/test-android.js",
     "lint": "eslint src scripts tests"
   },
   "devDependencies": {
