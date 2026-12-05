@@ -9,6 +9,7 @@ assert.equal(adb(['shell','getprop','ro.kernel.qemu']).trim(), '1', 'Run this sm
 const app = 'ru.vladflutt.orbital';
 adb(['logcat','-b','all','-c']);
 adb(['shell','am','force-stop',app]);
+adb(['shell','am','force-stop','com.android.chrome']);
 const launch = adb(['shell','am','start','-W','-n',`${app}/com.google.androidbrowserhelper.trusted.LauncherActivity`]);
 assert.match(launch, /Status: ok/);
 await new Promise(resolve => setTimeout(resolve, 3000));
