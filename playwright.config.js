@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ testDir:'./tests/browser', fullyParallel:true, use:{baseURL:process.env.BASE_URL||'http://127.0.0.1:4173',headless:true,channel:process.env.PLAYWRIGHT_CHANNEL||undefined}, webServer:process.env.BASE_URL?undefined:{command:'npm run preview -- --port 4173',url:'http://127.0.0.1:4173',reuseExistingServer:!process.env.CI}, reporter:'list' });

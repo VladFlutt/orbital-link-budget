@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+def webHost = providers.gradleProperty('webHost').getOrElse('orbital-link-budget.vercel.app')
+if (!(webHost ==~ /[a-z0-9][a-z0-9.-]+\.[a-z]{2,}/)) throw new GradleException('webHost must be a plain HTTPS hostname')
+def keyPath = System.getenv('ORB_KEYSTORE')
+android {
+    namespace 'ru.vladflutt.orbital'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ru.vladflutt.orbital'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [hostName: webHost]
+        resValue 'string', 'launch_url', 'https://' + webHost + '/?source=twa'
+        resValue 'string', 'asset_statements', '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"https://' + webHost + '"}}]'
+    }
+    signingConfigs {
+        if (keyPath) {
+            release {
+                storeFile file(keyPath)
+                storePassword System.getenv('ORB_STORE_PASSWORD')
+                keyAlias System.getenv('ORB_KEY_ALIAS')
+                keyPassword System.getenv('ORB_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyPath) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4' }

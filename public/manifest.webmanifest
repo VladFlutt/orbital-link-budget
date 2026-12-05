@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Orbital — Link Budget Calculator",
+  "short_name": "Orbital",
+  "description": "Satellite link budget calculator, lessons and glossary. RU / EN / EL. Works offline.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f9",
+  "theme_color": "#101f35",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Calculator", "url": "/#calculator" },
+    { "name": "Learn", "url": "/#learn" },
+    { "name": "Glossary", "url": "/#glossary" }
+  ]
+}
