@@ -16,7 +16,9 @@ Package: `ru.vladflutt.orbital` · versionCode: `1` · versionName: `1.0.0`.
 URL по умолчанию: `https://orbital-link-budget.vercel.app/`.
 Выходы: `app/build/outputs/apk/` и `app/build/outputs/bundle/`.
 
-## Подпись существующим ключом
+## Подпись релиза
+
+Для первого выпуска Orbital создан отдельный ключ RSA 3072 с alias `orbital-release`. Публичный SHA-256 сертификата: `95:CE:92:31:8F:A7:A7:05:3F:FA:9E:72:2E:57:F7:E7:2A:EC:67:70:BB:EB:48:3E:24:B8:E8:5D:CF:24:30:56`. Он опубликован в Digital Asset Links. Закрытое хранилище и пароль находятся вне репозитория; для обновлений используйте тот же ключ.
 
 Закрытый ключ, пароль и signing.properties не должны попадать в Git, чат или артефакты CI. Выберите **Build → Generate Signed Bundle / APK** в Android Studio и укажите ваш существующий keystore, alias и пароль локально. Для командной сборки доступны переменные окружения `ORB_KEYSTORE`, `ORB_KEY_ALIAS`, `ORB_STORE_PASSWORD`, `ORB_KEY_PASSWORD`; настройте их в защищённом окружении и не выводите в журнал.
 

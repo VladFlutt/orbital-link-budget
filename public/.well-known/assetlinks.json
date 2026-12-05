@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ru.vladflutt.orbital",
+      "sha256_cert_fingerprints": [
+        "95:CE:92:31:8F:A7:A7:05:3F:FA:9E:72:2E:57:F7:E7:2A:EC:67:70:BB:EB:48:3E:24:B8:E8:5D:CF:24:30:56"
+      ]
+    }
+  }
+]
